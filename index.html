@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yu-Gi-Oh! Card Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header do Jogo -->
+        <header class="game-header">
+            <h1>Yu-Gi-Oh! Card Game</h1>
+            <div class="game-info">
+                <span class="turn-counter">Turno: <span id="turnNumber">1</span></span>
+                <span class="phase-indicator">Fase: <span id="currentPhase">Draw</span></span>
+            </div>
+        </header>
+
+        <!-- Área do Jogador Oponente -->
+        <div class="opponent-area">
+            <div class="player-info">
+                <h3>Oponente</h3>
+                <div class="life-points">LP: <span id="opponentLP">8000</span></div>
+            </div>
+            <div class="opponent-hand" id="opponentHand"></div>
+            <div class="opponent-field">
+                <div class="monster-zones">
+                    <div class="zone" data-zone="opponent-1"></div>
+                    <div class="zone" data-zone="opponent-2"></div>
+                    <div class="zone" data-zone="opponent-3"></div>
+                    <div class="zone" data-zone="opponent-4"></div>
+                    <div class="zone" data-zone="opponent-5"></div>
+                </div>
+                <div class="spell-trap-zones">
+                    <div class="zone" data-zone="opponent-s1"></div>
+                    <div class="zone" data-zone="opponent-s2"></div>
+                    <div class="zone" data-zone="opponent-s3"></div>
+                    <div class="zone" data-zone="opponent-s4"></div>
+                    <div class="zone" data-zone="opponent-s5"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área Central -->
+        <div class="center-area">
+            <div class="deck-info">
+                <div class="opponent-deck">
+                    <div class="deck-count">Deck: <span id="opponentDeckCount">40</span></div>
+                </div>
+                <div class="player-deck">
+                    <div class="deck-count">Deck: <span id="playerDeckCount">40</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área do Jogador -->
+        <div class="player-area">
+            <div class="player-field">
+                <div class="spell-trap-zones">
+                    <div class="zone" data-zone="player-s1"></div>
+                    <div class="zone" data-zone="player-s2"></div>
+                    <div class="zone" data-zone="player-s3"></div>
+                    <div class="zone" data-zone="player-s4"></div>
+                    <div class="zone" data-zone="player-s5"></div>
+                </div>
+                <div class="monster-zones">
+                    <div class="zone" data-zone="player-1"></div>
+                    <div class="zone" data-zone="player-2"></div>
+                    <div class class="zone" data-zone="player-3"></div>
+                    <div class="zone" data-zone="player-4"></div>
+                    <div class="zone" data-zone="player-5"></div>
+                </div>
+            </div>
+            <div class="player-hand" id="playerHand"></div>
+            <div class="player-info">
+                <h3>Jogador</h3>
+                <div class="life-points">LP: <span id="playerLP">8000</span></div>
+            </div>
+        </div>
+
+        <!-- Controles do Jogo -->
+        <div class="game-controls">
+            <button id="drawCard" class="control-btn">Comprar Carta</button>
+            <button id="endPhase" class="control-btn">Finalizar Fase</button>
+            <button id="endTurn" class="control-btn">Finalizar Turno</button>
+            <button id="surrender" class="control-btn surrender">Desistir</button>
+        </div>
+
+        <!-- Modal de Carta -->
+        <div id="cardModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="cardDetails"></div>
+            </div>
+        </div>
+
+        <!-- Modal de Vitória/Derrota -->
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <h2 id="gameOverTitle"></h2>
+                <p id="gameOverMessage"></p>
+                <button id="newGame" class="control-btn">Novo Jogo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

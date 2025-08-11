@@ -1,0 +1,398 @@
+/* Reset e Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Container Principal */
+.game-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header do Jogo */
+.game-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
+}
+
+.game-header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Áreas dos Jogadores */
+.opponent-area, .player-area {
+    margin: 20px 0;
+}
+
+.player-info {
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.player-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: #ffd700;
+}
+
+.life-points {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+/* Área Central */
+.center-area {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+}
+
+.deck-info {
+    display: flex;
+    gap: 100px;
+}
+
+.deck-count {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4ecdc4;
+}
+
+/* Campo de Jogo */
+.opponent-field, .player-field {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.monster-zones, .spell-trap-zones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.zone {
+    width: 80px;
+    height: 120px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.zone:hover {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.zone.occupied {
+    border-color: #4ecdc4;
+    background: rgba(78, 205, 196, 0.1);
+}
+
+/* Mãos dos Jogadores */
+.opponent-hand, .player-hand {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    min-height: 140px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+/* Cartas */
+.card {
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(45deg, #2c3e50, #34495e);
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    border-color: #ffd700;
+}
+
+.card.opponent {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+}
+
+.card.monster {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+}
+
+.card.spell {
+    background: linear-gradient(45deg, #9b59b6, #8e44ad);
+}
+
+.card.trap {
+    background: linear-gradient(45deg, #e67e22, #d35400);
+}
+
+.card-name {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.card-atk, .card-def {
+    position: absolute;
+    bottom: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.card-atk {
+    left: 5px;
+    color: #ff6b6b;
+}
+
+.card-def {
+    right: 5px;
+    color: #4ecdc4;
+}
+
+/* Controles do Jogo */
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.control-btn.surrender {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.control-btn.surrender:hover {
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+}
+
+/* Modais */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 2px solid #4ecdc4;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+}
+
+.close:hover {
+    color: #ffffff;
+}
+
+#cardDetails {
+    margin-top: 20px;
+}
+
+#gameOverTitle {
+    color: #ffd700;
+    margin-bottom: 20px;
+}
+
+#gameOverMessage {
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .game-header h1 {
+        font-size: 2rem;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .monster-zones, .spell-trap-zones {
+        gap: 5px;
+    }
+    
+    .zone {
+        width: 60px;
+        height: 90px;
+    }
+    
+    .card {
+        width: 60px;
+        height: 90px;
+    }
+    
+    .opponent-hand, .player-hand {
+        gap: 5px;
+        padding: 15px;
+    }
+    
+    .game-controls {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .control-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .zone {
+        width: 50px;
+        height: 75px;
+    }
+    
+    .card {
+        width: 50px;
+        height: 75px;
+    }
+    
+    .card-name {
+        font-size: 0.6rem;
+    }
+    
+    .card-atk, .card-def {
+        font-size: 0.7rem;
+    }
+}
+
+/* Animações */
+@keyframes cardDraw {
+    from {
+        opacity: 0;
+        transform: translateY(50px) rotate(180deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+.card.drawing {
+    animation: cardDraw 0.5s ease-out;
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    }
+}
+
+.card.active {
+    animation: glow 2s infinite;
+}
